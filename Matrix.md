@@ -12,11 +12,31 @@ output: Matrix
 
 ***
 
-**Matrix.Eye(rows, cols)**
+**Matrix.Eye(rows, cols, type)**
 
 Creates an identity matrix.
 
-rows: number, cols: number
+rows: number, cols: number, type: number (optional)
+
+output: Matrix
+
+***
+
+**Matrix.Zeros(rows, cols, type)**
+
+Creates a matrix of zeros.
+
+rows: number, cols: number, type: number (optional)
+
+output: Matrix
+
+***
+
+**Matrix.Ones(rows, cols, type)**
+
+Creates a matrix of ones.
+
+rows: number, cols: number, type: number (optional)
 
 output: Matrix
 
@@ -25,8 +45,13 @@ output: Matrix
 Example:
 
     var image = new Matrix(256, 256);
-    var identity = new Matrix.Eye(512,512);
+    var identity = new Matrix.Eye(512, 512);
+    var zeroes = new Matrix.Zeroes(512, 512);
+    var ones = new Matrix.Ones(512, 512);
+
 ##Accessing Data
+For color images, be careful with get, row, and col. They return a number that represents the pixel by bit-shifting all the channels together.
+
 **get(row, col)**
 
 Gets the number at that point in the matrix.
@@ -58,9 +83,13 @@ output: array
 
 ***
 
-**toBuffer()**
+**toBuffer(cb, opt)**
 
-Returns the matrix as a NodeJS buffer.
+Saves the matrix as JPEG and returns it in a NodeJS buffer.
+
+cb: function (optional),
+ 
+opt: [BufferOptions](https://github.com/peterbraden/node-opencv/wiki/BufferOptions) (optional)
 
 output: Buffer
 
@@ -72,3 +101,14 @@ Example:
     var row = image.row(0);
     var col = image.col(0);
     var buff = image.toBuffer();
+
+##Saving
+
+**save(path, cb)**
+
+Saves the matrix as an image at the path specified, with an optional callback. The path must end with a valid image extension. The output number is 0 for failed, and 1 for success.
+
+path: string, cb: function
+
+output: number
+
