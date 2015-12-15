@@ -71,7 +71,7 @@ Returns the thresholded image. This matrix needs to be a single channel image.
 
 **thresholdType: number:** This is the type of threshold to do, 0 for THRESH_BINARY and 1 for THRESH_BINARY_INV.
 
-**blockSize: number:** This is the area around the pixel for comparing against.
+**blockSize: number:** This is the area around the pixel for comparing against. This must be an odd number.
 
 **C: number:** This is subtracted from the mean of every pixel.
 
