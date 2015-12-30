@@ -2,43 +2,27 @@
 The matrix is the most useful base data structure in OpenCV. Things like images are just matrices of pixels.
 
 ## Creating:
-**Matrix(rows, cols)**
+**Matrix(rows:number, cols:number): Matrix**
 
 Creates a matrix with the specified number of rows and columns.
 
-rows: number, cols: number
-
-output: Matrix
-
 ***
 
-**Matrix.Eye(rows, cols, type)**
+**Matrix.Eye(rows: number, cols: number, type?: number): Matrix**
 
 Creates an identity matrix.
 
-rows: number, cols: number, type: number (optional)
-
-output: Matrix
-
 ***
 
-**Matrix.Zeros(rows, cols, type)**
+**Matrix.Zeros(rows: number, cols: number, type?: number): Matrix**
 
 Creates a matrix of zeros.
 
-rows: number, cols: number, type: number (optional)
-
-output: Matrix
-
 ***
 
-**Matrix.Ones(rows, cols, type)**
+**Matrix.Ones(rows: number, cols: number, type?: number): Matrix**
 
 Creates a matrix of ones.
-
-rows: number, cols: number, type: number (optional)
-
-output: Matrix
 
 ***
 
@@ -51,75 +35,46 @@ Example:
 
 ##Image Operations
 
-###absDiff(image1, image2)
+**absDiff(image1: Matrix, image2: Matrix)**
 
 Sets this matrix to a image with the absolute difference between image1 and image2.
 
-**image1: Matrix**
+***
 
-**image2: Matrix**
-
-**output: none**
-
-###adaptiveThreshold(maxVal, adaptiveMethod, thresholdType, blockSize, C)
+**adaptiveThreshold(maxVal: number, adaptiveMethod: number, thresholdType: number, blockSize: number, C: number): Matrix**
 
 Returns the thresholded image. This matrix needs to be a single channel image. 
 
-**maxVal: number:** This is the value that pixels are set to if the conditions are satisfied. 255 for white should be fine for most cases.
-
-**adaptiveMethod: number:** This is how to set which method to use, 0 for ADAPTIVE_THRESH_MEAN_C, and 1 for ADAPTIVE_THRESH_GAUSSIAN_C.
-
-**thresholdType: number:** This is the type of threshold to do, 0 for THRESH_BINARY and 1 for THRESH_BINARY_INV.
-
-**blockSize: number:** This is the area around the pixel for comparing against. This must be an odd number.
-
-**C: number:** This is subtracted from the mean of every pixel.
-
-**output: Matrix**
+MaxVal is the value that pixels are set to if the conditions are satisfied. 255 for white should be fine for most cases. 
+AdaptiveMethod is how to set which method to use, 0 for ADAPTIVE_THRESH_MEAN_C, and 1 for ADAPTIVE_THRESH_GAUSSIAN_C.
+ThresholdType is the type of threshold to do, 0 for THRESH_BINARY and 1 for THRESH_BINARY_INV.
+BlockSize is the area around the pixel for comparing against. This must be an odd number.
+C is a constant that is subtracted from the mean of every pixel.
 
 ##Accessing Data
 For color images, be careful with get, row, and col. They return a number that represents the pixel by bit-shifting all the channels together.
 
-**get(row, col)**
+**get(row: number, col: number): number**
 
 Gets the number at that point in the matrix.
 
-row: number, col: number
-
-output: number
-
 ***
 
-**row(i)**
+**row(i: number): [number]**
 
 Returns the array of numbers for row i.
 
-i: number
-
-output: array
-
-
 ***
 
-**col(i)**
+**col(i: number): [number]**
 
 Returns the array of numbers for column i.
 
-i: number
-
-output: array
-
 ***
 
-**toBuffer(cb, opt)**
+**toBuffer(cb: ()=>any, opt?: [BufferOptions](https://github.com/peterbraden/node-opencv/wiki/BufferOptions)): Buffer**
 
 Saves the matrix as JPEG and returns it in a NodeJS buffer.
-
-cb: function (optional),
- 
-opt: [BufferOptions](https://github.com/peterbraden/node-opencv/wiki/BufferOptions) (optional)
-
-output: Buffer
 
 ***
 
@@ -132,11 +87,7 @@ Example:
 
 ##Saving
 
-**save(path, cb)**
+**save(path: string, cb, ()=>any): number**
 
 Saves the matrix as an image at the path specified, with an optional callback. The path must end with a valid image extension. The output number is 0 for failed, and 1 for success.
-
-path: string, cb: function
-
-output: number
 
