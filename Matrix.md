@@ -51,6 +51,68 @@ ThresholdType is the type of threshold to do, 0 for THRESH_BINARY and 1 for THRE
 BlockSize is the area around the pixel for comparing against. This must be an odd number.
 C is a constant that is subtracted from the mean of every pixel.
 
+***
+
+**addWeighted(img: Matrix, alpha: number, output: Matrix, beta: number)**
+
+***
+
+**adjustROI(dtop: number, dbottom: number, dleft: number, dright: number)**
+
+***
+**bilateralFilter()**
+
+**bilateralFilter(d: number, sigmaColor: number, sigmaSpace: number, borderType?: number)**
+
+***
+
+**bitwiseAnd(img: Matrix, output: Matrix, mask?: Matrix)**
+
+***
+
+**bitwiseNot(output: Matrix, mask?: Matrix)**
+
+***
+
+**bitwiseXor(img: Matrix, output: Matrix, mask?: Matrix)**
+
+***
+
+**brightness(diff: number)**
+
+**brightness(alpha: number, beta: number)**
+
+***
+
+**canny(lowThresh: number, highThresh: number)**
+
+***
+
+**convertGrayscale()**
+
+***
+
+**convertHSVscale()**
+
+***
+
+**convertTo(output: Matrix, rtype: number, alpha?: number, beta?: number)**
+
+***
+
+**crop(x: number, y: number, width: number, height: number): Matrix**
+
+***
+
+**cvtColor(conversionCode: string)**
+
+***
+
+**dilate(iterations: number, kernel?: Matrix)**
+
+***
+
+
 ##Accessing Data
 For color images, be careful with get, row, and col. They return a number that represents the pixel by bit-shifting all the channels together.
 
