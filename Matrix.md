@@ -112,6 +112,47 @@ C is a constant that is subtracted from the mean of every pixel.
 
 ***
 
+**drawAllContours(contours: Contour, color?: Array\<number>, thickness?: number)**
+
+***
+
+**drawContour(contour: Contour, index: number, color?: Array\<number>, thickness?: number)**
+
+***
+
+**ellipse(x: number, y: number, width: number, height: number, color?: Array\<number>, thickness?: number)**
+
+**ellipse(options: EllipseOptions)**
+
+***
+
+**empty(): boolean**
+
+***
+
+**equalizeHist()**
+
+***
+
+**erode(iterations: number, kernel?: Matrix)**
+
+***
+
+**fillPoly(polygons: Array\<Array\<number>>, color?: Array\<number>)**
+
+***
+
+**findContours(mode?: number, chain?: number): Contour**
+
+***
+
+**flip(flipCode: number): Matrix**
+
+***
+
+**floodFill(options: FloodFillOptions): number**
+
+***
 
 ##Accessing Data
 For color images, be careful with get, row, and col. They return a number that represents the pixel by bit-shifting all the channels together.
