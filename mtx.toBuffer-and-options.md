@@ -2,18 +2,25 @@
 Called on a matrix object, this function encodes the image to an image format as a nodejs buffer.
 
 call style:
+
     var buf = img.toBuffer( OptionalOptionsOject );
 
 # toBufferAsync
 Called on a matrix object, this function encodes the image to an image format as a nodejs buffer, providing the results in a callback asynchronously.  Processing is done in a new worker thread.
 
 call style:
+
     img.toBuffer( function(err, img){}, OptionalOptionsOject );
 
 
 # BufferOptions
 This is the (optional) object that has all the options for writing a matrix to a buffer.
 Recognised options are 'ext', 'jpgQuality' and 'pngCompression'.
+
+style:
+
+    var options = { ext: '.jpg', jpgQuality: 75, pngCompression:4 };
+
 
 ***
 
