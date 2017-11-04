@@ -1,10 +1,11 @@
 # BufferOptions
-This is the object that has all the options for writing a matrix to a buffer.
+This is the (optional) object that has all the options for writing a matrix to a buffer.
+Recognised options are 'ext', 'jpgQuality' and 'pngCompression'.
 
 ***
 
 ***ext***
-This is the format it should save to. 
+This is the format it should save to. default '.jpg'
 Supported formats are:
 * .bmp
 * .dib
@@ -39,9 +40,29 @@ The amount of compression for a PNG, it goes from 0 to 9. The default is 3.
  
 ***
 
-###Example:
 
-    image.toBuffer({
+
+
+###Examples:
+
+// default synchronous convert to .jpg @ quality 95
+var buff = image.toBuffer(); 
+
+// synchronous convert to .jpg @ quality 75
+var buff = image.toBuffer({
         ext: ".jpg",    //Be sure to include the . !
-        jpegQuality: 95
+        jpegQuality: 75
     });
+
+// default asynchronous convert to .jpg @ quality 95
+image.toBufferAsync( function(err, buff){ /* do something with buff */ } ); // note: err currently always null
+
+// asynchronous convert to .png @ compression 4
+image.toBufferAsync(
+    function(err, buff){ /* do something with buff */ }, // note: err currently always null
+    {
+        ext: ".png",    //Be sure to include the . !
+        pngCompression: 4
+    }
+);
+
