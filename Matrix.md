@@ -177,7 +177,7 @@ Returns the array of numbers for column i.
 
 **toBuffer(cb: ()=>any, opt?: [BufferOptions](https://github.com/peterbraden/node-opencv/wiki/BufferOptions)): Buffer**
 
-Saves the matrix as JPEG and returns it in a NodeJS buffer.
+Saves the matrix as an image formal (default JPEG - see BufferOptions above) and returns it in a NodeJS buffer.
 
 ***
 
