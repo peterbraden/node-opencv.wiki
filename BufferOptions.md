@@ -45,24 +45,24 @@ The amount of compression for a PNG, it goes from 0 to 9. The default is 3.
 
 ###Examples:
 
-// default synchronous convert to .jpg @ quality 95
-var buff = image.toBuffer(); 
-
-// synchronous convert to .jpg @ quality 75
-var buff = image.toBuffer({
-        ext: ".jpg",    //Be sure to include the . !
-        jpegQuality: 75
-    });
-
-// default asynchronous convert to .jpg @ quality 95
-image.toBufferAsync( function(err, buff){ /* do something with buff */ } ); // note: err currently always null
-
-// asynchronous convert to .png @ compression 4
-image.toBufferAsync(
-    function(err, buff){ /* do something with buff */ }, // note: err currently always null
-    {
-        ext: ".png",    //Be sure to include the . !
-        pngCompression: 4
-    }
-);
-
+// default synchronous convert to .jpg @ quality 95  
+var buff = image.toBuffer();  
+  
+// synchronous convert to .jpg @ quality 75  
+var buff = image.toBuffer({  
+        ext: ".jpg",    //Be sure to include the . !  
+        jpegQuality: 75  
+    });  
+  
+// default asynchronous convert to .jpg @ quality 95  
+image.toBufferAsync( function(err, buff){ /* do something with buff */ } ); // note: err currently always null  
+  
+// asynchronous convert to .png @ compression 4  
+image.toBufferAsync(  
+    function(err, buff){ /* do something with buff */ }, // note: err currently always null  
+    {  
+        ext: ".png",    //Be sure to include the . !  
+        pngCompression: 4  
+    }  
+);  
+  
