@@ -1,3 +1,5 @@
+(these notes refer to background subtractor modifications pushed into master on 11 Nov 2017.  To use them you may need to install directly from the github branch: "npm install peterbraden/node-opencv")
+
 Accesses Opencv's implementation of MOG, MOG2 or GMG background subtraction algorithms.
 
 The algorithm(s) available are dependent upon how OpenCV was compiled, and which version.
