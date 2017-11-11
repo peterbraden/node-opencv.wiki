@@ -1,6 +1,6 @@
 This is a brief note about memory management when using long running, busy, large data apps in node.js.
 
-UPDATE: Sudden realisation: nodejs does not know how big the matrix objects are, and so will NOT trigger GC before memory exhaustion!
+**UPDATE: Sudden realisation: nodejs does not know how big the matrix objects are, and so will NOT trigger GC before memory exhaustion!**
 
 ## History:
 
