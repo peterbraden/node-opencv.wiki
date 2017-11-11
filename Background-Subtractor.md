@@ -42,6 +42,8 @@ bg.apply(matin, function(err, matout){
   <do something with matout>
 });
 
+
+### using the results
 The output matout is a monochrome image where objects not considered to be background are represented by bright areas.
 
 Typically, you could:
